@@ -1,0 +1,80 @@
+# Semantic layer for the copilot.
+# Same business logic as the Power BI semantic model sm_ecom, written as SQL on the exported gold tables.
+# The retriever picks the 4 entries closest to each question and puts them in the prompt.
+
+metrics:
+  - name: Revenue
+    definition: "SUM(price) from gold_fact_items. Delivered orders only. Excludes freight. For revenue by date, year, month or state, JOIN gold_fact_orders USING (order_id) and use gold_fact_orders.purchase_date or customer_state."
+    synonyms: [sales, GMV, turnover, income, total sales]
+
+  - name: Orders
+    definition: "COUNT(DISTINCT order_id) from gold_fact_orders. One row per delivered order."
+    synonyms: [order count, number of orders, purchases, transactions]
+
+  - name: Average order value (AOV)
+    definition: "Revenue divided by Orders: SUM(gold_fact_items.price) / COUNT(DISTINCT order_id). When joining items to orders, always count DISTINCT order_id, never rows."
+    synonyms: [AOV, average basket, basket size, average ticket]
+
+  - name: Items sold
+    definition: "COUNT(*) from gold_fact_items. One row per item."
+    synonyms: [units sold, quantity, item count]
+
+  - name: Freight cost
+    definition: "SUM(freight_value) from gold_fact_items. Not part of Revenue."
+    synonyms: [shipping cost, delivery cost, freight]
+
+  - name: Late delivery rate
+    definition: "AVG(is_late) on gold_fact_orders. is_late = 1 if delivered after the estimated date, 0 if on time. Return as a ratio between 0 and 1."
+    synonyms: [late rate, late percent, delayed orders, on-time failure, delay rate]
+
+  - name: Average delivery days
+    definition: "AVG(delivery_days) on gold_fact_orders. Days from purchase to delivery to the customer."
+    synonyms: [delivery time, shipping time, lead time, days to deliver]
+
+  - name: Average review score
+    definition: "AVG(review_score) on gold_fact_orders. Scale 1 (worst) to 5 (best)."
+    synonyms: [rating, average rating, customer satisfaction, CSAT]
+
+  - name: Repeat customer rate
+    definition: "Share of customers with 2 or more orders. Group gold_fact_orders by customer_unique_id (NOT customer_id, which changes per order), count orders per customer, then the share with count >= 2, as a ratio between 0 and 1."
+    synonyms: [repeat rate, returning customers, repeat buyers, retention]
+
+  - name: Unique customers
+    definition: "COUNT(DISTINCT customer_unique_id) from gold_fact_orders. Never use customer_id to count customers."
+    synonyms: [customers, number of customers, customer count, buyers]
+
+  - name: Revenue growth
+    definition: "(revenue in current period - revenue in previous period) / revenue in previous period, as a ratio. Periods use gold_fact_orders.purchase_date joined to gold_fact_items on order_id."
+    synonyms: [MoM growth, month over month, YoY growth, revenue change, growth rate]
+
+  - name: Revenue year to date
+    definition: "Revenue from 1 January of the year up to and including the given date, using gold_fact_orders.purchase_date."
+    synonyms: [YTD revenue, YTD sales, cumulative revenue this year]
+
+  - name: Dates and periods
+    definition: "gold_fact_items has NO date column. For any date filter, join gold_fact_orders and use purchase_date. Years: year(purchase_date). Months as text: strftime(purchase_date, '%Y-%m'). Data runs from Sep 2016 to Aug 2018."
+    synonyms: [year, month, date, period, when, year_month]
+
+  - name: Customer state
+    definition: "gold_fact_orders.customer_state holds the Brazilian state code of the customer, for example SP, RJ, MG, AL."
+    synonyms: [state, region, location, where]
+
+  - name: Product category
+    definition: "gold_fact_items.category holds the product category in English, for example health_beauty or watches_gifts."
+    synonyms: [category, product type, department]
+
+  - name: Forecast revenue
+    definition: "SUM(yhat) from gold_forecast_daily. Prophet forecast of daily revenue for the 30 days after 15 Aug 2018. ds = date. yhat_lower and yhat_upper are the 80% range for each day."
+    synonyms: [predicted revenue, projected sales, sales forecast, next 30 days, future revenue]
+
+  - name: Late risk
+    definition: "gold_late_risk.late_risk is the predicted probability (0 to 1) that an open, not yet delivered order arrives late. One row per open order. Open orders are NOT in gold_fact_orders."
+    synonyms: [delay risk, late probability, risk score, at-risk orders]
+
+  - name: Open orders
+    definition: "COUNT(*) from gold_late_risk with NO status filter: every row is an open, not yet delivered order. Never join gold_late_risk to gold_fact_orders to count open orders. High-risk open orders have late_risk >= 0.5."
+    synonyms: [pending orders, undelivered orders, in-transit orders, high risk orders]
+
+  - name: Daily sales
+    definition: "gold_daily_sales has one row per purchase_date with total revenue for that day. Use it for daily revenue trends."
+    synonyms: [daily revenue, revenue per day, sales trend]

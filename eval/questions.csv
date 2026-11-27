@@ -1,0 +1,33 @@
+question,difficulty,gold_sql
+What is the total revenue?,easy,SELECT SUM(price) FROM gold_fact_items
+How many delivered orders are there?,easy,SELECT COUNT(DISTINCT order_id) FROM gold_fact_orders
+What is the average order value?,easy,SELECT (SELECT SUM(price) FROM gold_fact_items) / (SELECT COUNT(DISTINCT order_id) FROM gold_fact_orders)
+What is the overall late delivery rate?,easy,SELECT AVG(is_late) FROM gold_fact_orders
+What is the average review score?,easy,SELECT AVG(review_score) FROM gold_fact_orders
+What is the average delivery time in days?,easy,SELECT AVG(delivery_days) FROM gold_fact_orders
+What is the total freight cost?,easy,SELECT SUM(freight_value) FROM gold_fact_items
+How many items were sold?,easy,SELECT COUNT(*) FROM gold_fact_items
+How many open orders are there?,easy,SELECT COUNT(*) FROM gold_late_risk
+What is the total forecast revenue for the next 30 days?,easy,SELECT SUM(yhat) FROM gold_forecast_daily
+How many distinct product categories are there?,easy,SELECT COUNT(DISTINCT category) FROM gold_fact_items
+How many unique customers placed orders?,easy,SELECT COUNT(DISTINCT customer_unique_id) FROM gold_fact_orders
+What was the total revenue in 2017?,medium,SELECT SUM(i.price) FROM gold_fact_items i JOIN gold_fact_orders o USING (order_id) WHERE year(o.purchase_date) = 2017
+What is the revenue by year?,medium,"SELECT year(o.purchase_date) AS year, SUM(i.price) AS revenue FROM gold_fact_items i JOIN gold_fact_orders o USING (order_id) GROUP BY 1"
+What are the top 5 product categories by revenue?,medium,"SELECT category, SUM(price) AS revenue FROM gold_fact_items GROUP BY 1 ORDER BY 2 DESC LIMIT 5"
+What is the late delivery rate by customer state?,medium,"SELECT customer_state, AVG(is_late) AS late_rate FROM gold_fact_orders GROUP BY 1"
+Which customer state has the highest late delivery rate?,medium,SELECT customer_state FROM gold_fact_orders GROUP BY 1 ORDER BY AVG(is_late) DESC LIMIT 1
+How many orders were placed in each month of 2018? Show the month as YYYY-MM.,medium,"SELECT strftime(purchase_date, '%Y-%m') AS month, COUNT(*) AS orders FROM gold_fact_orders WHERE year(purchase_date) = 2018 GROUP BY 1"
+What is the average delivery time in days by customer state?,medium,"SELECT customer_state, AVG(delivery_days) AS avg_days FROM gold_fact_orders GROUP BY 1"
+What is the average review score for late orders versus on-time orders?,medium,"SELECT is_late, AVG(review_score) AS avg_review FROM gold_fact_orders WHERE is_late IS NOT NULL GROUP BY 1"
+What is the total revenue from customers in SP?,medium,SELECT SUM(i.price) FROM gold_fact_items i JOIN gold_fact_orders o USING (order_id) WHERE o.customer_state = 'SP'
+How many orders received a review score of 1?,medium,SELECT COUNT(*) FROM gold_fact_orders WHERE review_score = 1
+What is the average late risk of open orders?,medium,SELECT AVG(late_risk) FROM gold_late_risk
+How many open orders have a late risk of 50% or more?,medium,SELECT COUNT(*) FROM gold_late_risk WHERE late_risk >= 0.5
+List the order IDs of the 5 open orders with the highest late risk.,medium,SELECT order_id FROM gold_late_risk ORDER BY late_risk DESC LIMIT 5
+What is the repeat customer rate?,tricky,"SELECT AVG(CASE WHEN n >= 2 THEN 1.0 ELSE 0.0 END) FROM (SELECT customer_unique_id, COUNT(DISTINCT order_id) AS n FROM gold_fact_orders GROUP BY 1) c"
+"What was the revenue growth from October 2017 to November 2017, as a ratio?",tricky,"WITH m AS (SELECT strftime(o.purchase_date, '%Y-%m') AS ym, SUM(i.price) AS rev FROM gold_fact_items i JOIN gold_fact_orders o USING (order_id) GROUP BY 1) SELECT (n.rev - p.rev) / p.rev FROM m n, m p WHERE n.ym = '2017-11' AND p.ym = '2017-10'"
+What is the late delivery rate for orders over R$200 in SP versus RJ?,tricky,"SELECT customer_state, AVG(is_late) AS late_rate FROM gold_fact_orders WHERE revenue > 200 AND customer_state IN ('SP', 'RJ') GROUP BY 1"
+What was the average order value in 2018?,tricky,SELECT SUM(i.price) / COUNT(DISTINCT o.order_id) FROM gold_fact_items i JOIN gold_fact_orders o USING (order_id) WHERE year(o.purchase_date) = 2018
+What share of total revenue comes from the top 3 categories?,tricky,"WITH c AS (SELECT category, SUM(price) AS rev FROM gold_fact_items GROUP BY 1) SELECT (SELECT SUM(rev) FROM (SELECT rev FROM c ORDER BY rev DESC LIMIT 3) t) / (SELECT SUM(rev) FROM c)"
+What is the forecast revenue for the first 7 days of the forecast?,tricky,SELECT SUM(yhat) FROM (SELECT yhat FROM gold_forecast_daily ORDER BY ds LIMIT 7) t
+What was year-to-date revenue up to 30 June 2018?,tricky,SELECT SUM(i.price) FROM gold_fact_items i JOIN gold_fact_orders o USING (order_id) WHERE o.purchase_date BETWEEN DATE '2018-01-01' AND DATE '2018-06-30'

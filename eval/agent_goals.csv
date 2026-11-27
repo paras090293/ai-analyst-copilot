@@ -1,0 +1,8 @@
+"goal","must_mention"
+"Which customer states have the worst late delivery performance, and how many orders are affected?","AL;MA;order"
+"Which product categories drive the most revenue?","health_beauty;watches_gifts"
+"Revenue seems to drop after mid-August 2018. Is that a real decline?","incomplete|not yet delivered|not delivered|artefact|artifact"
+"How do late deliveries affect customer review scores?","review;late"
+"Which product category grew fastest from Jan-Aug 2017 to Jan-Aug 2018?","base|minimum|threshold"
+"Which open orders need attention first, and why?","shipped;risk"
+"How many open orders are there, how many are high-risk (late risk of 50% or more), and what is their average late risk?","1732|1,732;529"

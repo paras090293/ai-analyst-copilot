@@ -1,0 +1,12 @@
+duckdb
+google-genai
+anthropic
+sentence-transformers
+sqlglot
+pyyaml
+pandas
+pyarrow
+streamlit
+langchain
+langgraph
+langchain-google-genai

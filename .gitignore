@@ -1,0 +1,9 @@
+.venv/
+.venv315/
+__pycache__/
+*.pyc
+.env
+data/gold/*.parquet
+logs/
+find_model.py
+*.docx

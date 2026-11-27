@@ -1,0 +1,159 @@
+goal,passed,missing,tool_calls,revisions,approved,seconds,report
+"Which customer states have the worst late delivery performance, and how many orders are affected?",True,,9,0,True,406,"## Summary
+
+* Alagoas (AL) has the worst late delivery performance at 23.93% (95 late orders out of 397 total orders).
+* Rio de Janeiro (RJ) has the highest absolute volume of late deliveries with 1,664 late orders out of 12,350 total orders (13.47% late).
+* São Paulo (SP) has the largest overall order volume with 40,501 orders, of which 2,387 are late (5.89% late).
+
+## Findings
+
+* **Alagoas (AL):** Highest late delivery rate at 23.93%, based on 95 late orders out of 397 total orders.
+* **Maranhão (MA):** Second-highest late delivery rate at 19.67%, with 141 late orders out of 717 total orders.
+* **Rio de Janeiro (RJ):** Highest absolute volume of late deliveries at 1,664 late orders out of 12,350 total orders, yielding a 13.47% late delivery rate.
+* **São Paulo (SP):** Largest overall order volume with 40,501 orders, comprising 2,387 late orders and a 5.89% late delivery rate.
+* **State Range:** Across all 27 customer states, late delivery rates range from a low of 2.88% in Rondônia (RO) up to 23.93% in Alagoas (AL).
+
+## Caveats
+
+* State-level late delivery rates reflect associations only; this analysis does not control for distance or estimated delivery times, which may contribute to these outcomes.
+* While all highlighted state totals exceed 100 orders, small sample sizes in lower-volume states remain less reliable than high-volume states like São Paulo.
+
+## Recommended actions
+
+* Prioritize carrier performance reviews in Alagoas (AL) and Maranhão (MA) to address their high late delivery rates of 23.93% and 19.67%, respectively.
+* Investigate logistical bottlenecks in Rio de Janeiro (RJ) to reduce its high volume of 1,664 late deliveries.
+* Monitor São Paulo (SP) to ensure its lower late delivery rate of 5.89% does not scale negatively alongside its dominant 40,501 order volume."
+Which product categories drive the most revenue?,True,,5,0,True,87,"## Summary
+- `health_beauty` is the top revenue driver, generating $1,233,131.72 across 8,647 orders.
+- `watches_gifts` ranks second in total revenue, producing $1,166,176.98 across 5,495 orders.
+- `bed_bath_table` completes the top three by total revenue, bringing in $1,023,434.76 across 9,272 orders.
+
+## Findings
+- **Top Product Categories by Total Revenue (Delivered Orders):**
+  - `health_beauty`: $1,233,131.72 across 8,647 orders
+  - `watches_gifts`: $1,166,176.98 across 5,495 orders
+  - `bed_bath_table`: $1,023,434.76 across 9,272 orders
+  - `sports_leisure`: $954,852.55 across 7,530 orders
+  - `computers_accessories`: $888,724.61 across 6,530 orders
+
+- **Year-to-Date Revenue for Top Categories (as of latest purchase date in 2018):**
+  - `health_beauty`: $755,724.50 across 5,305 orders
+  - `watches_gifts`: $687,855.20 across 3,418 orders
+  - `bed_bath_table`: $532,358.85 across 4,844 orders
+  - `sports_leisure`: $517,166.26 across 3,973 orders
+  - `computers_accessories`: $496,269.30 across 3,972 orders
+
+- **Month-over-Month Growth for Top Category (`health_beauty`):**
+  - Started at $134.97 across 1 order in Sep 2016
+  - Reached $119,391.01 across 765 orders in August 2018
+  - Experienced its largest monthly revenue surge in May 2017 with a +109.15% growth rate ($46,340.06 vs. $22,156.34 previous month, across 261 vs. 168 orders)
+
+## Caveats
+- Orders placed after mid-August 2018 were mostly not delivered yet, meaning recent revenue and order counts look artificially low. Any drop after mid-August 2018 is a data artefact, not a business decline.
+- The dataset covers Sep to Dec 2016, all of 2017, and Jan to Aug 2018 only; full years should never be compared directly.
+- The early growth rate for `health_beauty` started from a very small base (1 order in Sep 2016), creating a small base effect.
+
+## Recommended actions
+- Focus marketing and inventory investments on the top three categories (`health_beauty`, `watches_gifts`, and `bed_bath_table`) to maximize revenue.
+- Account for delivery lag artefacts when reviewing late-period performance data."
+Revenue seems to drop after mid-August 2018. Is that a real decline?,True,,14,1,True,150,"## Summary
+* 2,132 of 6,351 orders recorded in August 2018 occurred between August 16th and August 29th, showing a drop in order count near the end of the data.
+* $838,576.64 of the total $867,953.46 July 2018 revenue baseline was achieved in August 2018 through August 29th before data collection ended.
+* $251,914.05 of the 30-day forecasted $966,257.93 revenue was realized between August 16th and September 14th, 2018.
+
+## Findings
+The apparent drop in revenue after mid-August 2018 is an artifact of data completeness. The dataset purchase dates only extend through August 29th, 2018. 
+
+* **July 2018:** Generated **$867,953.46** across **6,159 orders**.
+* **August 1–15, 2018:** Generated **$586,662.59** across **4,219 orders** (averaging **$39,110.84** per day).
+* **August 16–29, 2018:** Generated **$251,914.05** across **2,132 orders**, with daily sales tapering off toward zero by August 29th.
+* **August 16 through September 14, 2018:** Recorded **$251,914.05** across **2,132 orders**, compared to a forecasted revenue of **$966,257.93** for the same period.
+* **August 2018 (Cumulative):** Totaled **$838,576.64** in revenue across **6,351 orders** through August 29th.
+
+## Caveats
+* The fact tables hold delivered orders only. Orders placed in the last weeks of the data (after about August 15th, 2018) were mostly not delivered yet, so recent revenue and order counts look artificially low. Treat any drop after mid-August 2018 as a data artifact, not a business decline.
+* The forecast range for the 30-day total is the sum of daily 80% intervals, which is wider than the true range of the total. 
+
+## Recommended actions
+* Disregard the apparent post-August 15th, 2018 revenue drop when evaluating business performance, as it reflects delivery tracking cutoffs rather than customer demand.
+* Restrict future trend analyses to fully captured historical periods (such as comparing January through August across different years) until newer delivery data is loaded."
+How do late deliveries affect customer review scores?,True,,3,0,True,119,"## Summary
+
+* 7,826 late orders resulted in a low average review score of 2.57, compared to an average score of 4.29 for 88,644 on-time deliveries.
+* 3,533 late orders out of 9,313 total orders drove a high late delivery rate of 37.94% among customers who left the lowest review score (1.0).
+* 1,701 late orders out of 56,704 total orders resulted in a low late delivery rate of 3.00% among customers who left the highest review score (5.0).
+
+## Findings
+
+* On-time deliveries achieved an average review score of 4.29 across 88,644 orders.
+* Late deliveries achieved an average review score of 2.57 across 7,826 orders.
+* Customers leaving a 1.0 review score experienced a late delivery rate of 37.94% (3,533 late orders out of 9,313 total orders).
+* Customers leaving a 5.0 review score experienced a late delivery rate of 3.00% (1,701 late orders out of 56,704 total orders).
+* Average delivery duration for 1.0 review score orders was 21.28 days (9,313 orders).
+* Average delivery duration for 5.0 review score orders was 10.62 days (56,704 orders).
+
+## Caveats
+
+* All evaluated review score groups contain well over 100 orders, satisfying reliability thresholds for volume-based rates.
+
+## Recommended actions
+
+* Prioritize operational improvements to reduce delivery durations, aiming to approach the 10.62-day average associated with 5.0 review scores.
+* Implement stricter logistics controls for shipments approaching the 21.28-day duration threshold seen in 1.0 review score orders to mitigate customer dissatisfaction."
+Which product category grew fastest from Jan-Aug 2017 to Jan-Aug 2018?,True,,6,0,True,70,"## Summary
+- Construction Tools Construction achieved the fastest growth, with revenue surging by 4,660.3% to $122,886.61 across 636 orders in Jan–Aug 2018 from a small baseline of $2,581.49 (20 orders) in Jan–Aug 2017.
+- Home Appliances grew by 311.0% in revenue, increasing from $13,566.92 (174 orders) in Jan–Aug 2017 to $55,760.75 (515 orders) in Jan–Aug 2018.
+- Audio grew by 327.1% in revenue, rising from $7,717.34 (68 orders) in Jan–Aug 2017 to $32,960.94 (187 orders) in Jan–Aug 2018.
+
+## Findings
+- **Construction Tools Construction**: Revenue increased by 4,660.3% from $2,581.49 in Jan–Aug 2017 to $122,886.61 in Jan–Aug 2018. Order volume increased by 3,080.0%, moving from 20 orders to 636 orders.
+- **Audio**: Revenue grew by 327.1% from $7,717.34 in Jan–Aug 2017 to $32,960.94 in Jan–Aug 2018. Order volume increased by 175.0%, moving from 68 orders to 187 orders.
+- **Home Appliances**: Revenue grew by 311.0% from $13,566.92 in Jan–Aug 2017 to $55,760.75 in Jan–Aug 2018. Order volume increased by 196.0%, moving from 174 orders to 515 orders.
+- **Food**: Revenue grew by 297.4% from $5,109.97 in Jan–Aug 2017 to $20,304.87 in Jan–Aug 2018. Order volume increased by 503.6%, moving from 56 orders to 338 orders.
+
+## Caveats
+- The top-ranking category, Construction Tools Construction, started from a very small base of only 20 orders ($2,581.49) in the earlier period, which can make percentage growth appear disproportionately large.
+- Audio (68 orders) and Food (56 orders) had fewer than 100 orders in the earlier period, placing them in a low-confidence range where rates and trends are less reliable.
+
+## Recommended actions
+- Verify the sustainability of Construction Tools Construction by tracking subsequent order volumes to confirm whether the rapid expansion represents a genuine trend.
+- Prioritize marketing investments in categories with established baselines, such as Home Appliances, which demonstrated strong, reliable growth backed by 174 initial orders."
+"Which open orders need attention first, and why?",True,,16,1,True,193,"## Summary
+- 529 of 1,732 open orders are high-risk open orders with a late risk score of 0.5 or more.
+- 237 of 1,732 open orders have a late risk score of 0.7 or more, and 15 of 1,732 open orders have a score of 0.9 or more.
+- 1,203 of 1,732 open orders have lower risk scores below 0.5.
+
+## Findings
+There are 1,732 total open orders currently in transit or pending delivery. Of these, 529 orders (30.54%) are classified as high-risk with a score $\ge 0.5$. Within this high-risk group, scores range from a minimum of 0.5003 to a maximum of 0.9377, with an average of 0.6874. 
+
+Further breaking down the high-risk group, 237 open orders (13.68%) have a score $\ge 0.7$, and 15 open orders (0.87%) have a score $\ge 0.9$. The single top priority open order (`4a35349fd1d8617da52d19a95fcd95e8`) carries the maximum score of 0.9377. The remaining 1,203 open orders (69.46%) have lower risk scores below 0.5.
+
+## Caveats
+- Late-risk scores are a ranking mechanism, not literal probabilities. Because balanced class weights inflated the model, scores average about 41% while only about 8% of orders are actually late. Use them strictly to prioritize.
+- Open orders bought months ago that still show as shipped may be lost or already late due to operational issues.
+
+## Recommended actions
+- Immediately investigate and prioritize the 15 open orders with a score $\ge 0.9$, starting with the top priority order (`4a35349fd1d8617da52d19a95fcd95e8`).
+- Review the 237 open orders scoring $\ge 0.7$ next to mitigate potential delivery failures."
+"How many open orders are there, how many are high-risk (late risk of 50% or more), and what is their average late risk?",True,,4,0,True,46,"## Summary
+
+- 1,732 open orders require fulfillment tracking from the `gold_late_risk` table.
+- 529 of 1,732 open orders are high-risk with a late risk of 50% or more, representing 30.54% of the total open orders.
+- 41.49% is the average late risk across all 1,732 open orders.
+
+## Findings
+
+- Total open orders: 1,732 in the `gold_late_risk` table.
+- High-risk open orders (late risk $\ge$ 50%): 529 orders.
+- High-risk open order rate: 30.54% (529 out of 1,732).
+- Average late risk score across all 1,732 open orders: 41.49%.
+
+## Caveats
+
+- Late risk scores function strictly as a ranking mechanism rather than literal probabilities. The model uses balanced class weights, causing scores to be inflated to an average of about 41%, whereas only about 8% of orders are actually late.
+- Open orders bought months ago that still show as shipped indicate potential operational issues (such as orders being late or lost) rather than model predictions.
+
+## Recommended actions
+
+- Prioritize and rank operational reviews for the 529 high-risk open orders using the late-risk scores.
+- Investigate open orders showing as shipped from months ago to resolve underlying fulfillment delays."
