@@ -86,4 +86,4 @@ docs/                 screenshots
 
 ## Author
 
-Paras Chachondhia, Senior Data & Business Analyst (Power BI, Fabric, SQL, Python). [LinkedIn](https://www.linkedin.com/in/your-profile)
+Paras Chachondhia, Senior Data & Business Analyst (Power BI, Fabric, SQL, Python). [LinkedIn](www.linkedin.com/in/paras-chachondhia-4b173163)
